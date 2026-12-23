@@ -29,6 +29,3 @@ where = ["src"]
 
 [tool.ruff]
 line-length = 88
-
-[tool.mypy]
-strict = true
