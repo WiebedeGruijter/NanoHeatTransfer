@@ -7,6 +7,6 @@ from nht.util import rms
 def test_rms() -> None:
     a = np.ndarray([-2, 5])
     rms_a = rms(a)
-    expected_rms_a = np.ndarray([2, 5])
+    expected_rms_a = np.sqrt(np.mean(a**2))
 
     npt.assert_array_equal(rms_a, expected_rms_a)
