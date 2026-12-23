@@ -32,4 +32,3 @@ line-length = 88
 
 [tool.mypy]
 strict = true
-warn_return_any = false
