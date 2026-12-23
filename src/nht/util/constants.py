@@ -14,3 +14,8 @@ class ExpansionCoefficients:
     """Expansion coefficients in K^-1 at room temperature"""
 
     Au = 14.2e-6  # Source: CRC handbook
+
+class SpecificHeats:
+    """Specific heats in J * kg*-1 * K^-1"""
+
+    SiO2 = 750 # Source: AZOM materials
