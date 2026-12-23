@@ -1,5 +1,5 @@
 import numpy as np
 
 
-def rms(a: np.ndarray) -> np.float64:
+def rms(a):
     return np.sqrt(np.mean(a**2))
