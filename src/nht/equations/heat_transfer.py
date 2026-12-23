@@ -19,3 +19,13 @@ def thermal_resistance(k, L, A):
   Returns:
   Thermal resistance R in K * W^-1"""
   return L / k / A
+
+def steady_heat_conduction(R, dT):
+  """
+  R: Thermal resistance in K * W^-1
+  dT: Temperature differential in K
+  
+  Returns:
+  Heat flow in W
+  """
+  return dT / R
