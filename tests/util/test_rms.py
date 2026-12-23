@@ -4,7 +4,7 @@ import numpy.testing as npt
 from nht.util.rms import rms
 
 
-def test_rms() -> None:
+def test_rms():
     a = np.array([-2, 5])
     rms_a = rms(a)
     expected_rms_a = np.sqrt(np.mean(a**2))

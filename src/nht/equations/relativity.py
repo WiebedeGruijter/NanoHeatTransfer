@@ -2,7 +2,7 @@ import numpy as np
 from scipy.constants import c
 
 
-def relativistic_momentum(m: np.ndarray, K: np.ndarray) -> np.ndarray:
+def relativistic_momentum(m, K):
     """
     m: Mass
     K: Kinetic energy
