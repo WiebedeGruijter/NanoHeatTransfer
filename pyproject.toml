@@ -31,6 +31,5 @@ where = ["src"]
 line-length = 88
 
 [tool.mypy]
-strict = false
-check_untyped_defs = true
-disallow_untyped_defs = true
+strict = true
+warn_return_any = false
