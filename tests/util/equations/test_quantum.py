@@ -9,4 +9,4 @@ def test_de_Broglie_wavelength():
     p = 1
     l = de_Broglie_wavelength(p)
 
-    npt.assert_allclose(l, 1 / h, atol=1e-12)
+    npt.assert_allclose(l, h, atol=1e-12)
