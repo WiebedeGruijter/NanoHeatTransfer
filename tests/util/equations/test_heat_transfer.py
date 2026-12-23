@@ -1,7 +1,9 @@
+import numpy as np
 import numpy.testing as npt
 
 from nht.equations.heat_transfer import (
     Fouriers_law,
+    heat_equation_1D,
     steady_heat_conduction,
     thermal_resistance,
 )
@@ -38,3 +40,12 @@ def test_steady_heat_conduction():
     Qdot = steady_heat_conduction(R, dT)
 
     npt.assert_allclose(Qdot, dT / R)
+
+
+def test_heat_equation_():
+    x = np.linspace(-10, 10, 20)
+    T = x**2
+
+    dT_dt = heat_equation_1D(T)
+
+    npt.assert_allclose(dT_dt, 2)
