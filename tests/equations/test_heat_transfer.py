@@ -7,7 +7,7 @@ from nht.equations.heat_transfer import (
     steady_heat_conduction,
     thermal_resistance,
 )
-from nht.util.constants import ThermalConductivities
+from nht.util.constants import SpecificHeats, ThermalConductivities
 
 
 def test_Fouriers_law():
@@ -46,6 +46,10 @@ def test_heat_equation_():
     x = np.linspace(-10, 10, 20)
     T = x**2
 
-    dT_dt = heat_equation_1D(T, x)
+    k = ThermalConductivities.SiO2
+    rho = 1
+    c = SpecificHeats.SiO2
 
-    npt.assert_allclose(dT_dt, 2)
+    dT_dt = heat_equation_1D(T, x, k, rho, c)
+
+    npt.assert_allclose(dT_dt, 2 * k / rho / c)

@@ -35,11 +35,12 @@ def steady_heat_conduction(R, dT):
     return dT / R
 
 
-def heat_equation_1D(T, x):
+def heat_equation_1D(T, x, k, rho, c):
     """
     T: Temperature in K
 
     Returns:
     Time derivative of T in K * s^-1
     """
-    return np.gradient(np.gradient(T, x, edge_order=2), x, edge_order=2)
+    alpha = k / (rho * c)
+    return alpha * np.gradient(np.gradient(T, x, edge_order=2), x, edge_order=2)
