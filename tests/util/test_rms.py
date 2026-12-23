@@ -1,7 +1,7 @@
 import numpy as np
 import numpy.testing as npt
 
-from nht.util import rms
+from nht.util.rms import rms
 
 
 def test_rms() -> None:
