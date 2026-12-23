@@ -5,7 +5,7 @@ from nht.util import rms
 
 
 def test_rms() -> None:
-    a = np.ndarray([-2, 5])
+    a = np.array([-2, 5])
     rms_a = rms(a)
     expected_rms_a = np.sqrt(np.mean(a**2))
 
