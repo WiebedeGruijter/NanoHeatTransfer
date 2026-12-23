@@ -4,7 +4,7 @@ from scipy.constants import c
 
 def relativistic_momentum(m, K):
     """
-    m: Mass
-    K: Kinetic energy
+    m: Mass in kg
+    K: Kinetic energy in J
     """
     return np.sqrt(2 * m * K * (1 + K / (2 * m * c**2)))
