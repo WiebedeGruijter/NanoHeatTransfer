@@ -2,6 +2,6 @@ import numpy as np
 
 
 class HeatDiffusion1D:
-    # Throwaway comment, remove later
-    def get_x_coordinate():
+
+    def get_x_coordinate(self) -> np.ndarray:
         return np.linspace(0, 1, 10)
