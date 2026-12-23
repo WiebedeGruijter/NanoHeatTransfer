@@ -13,6 +13,7 @@ def test_Fouriers_law():
 
     npt.assert_allclose(q, -k)
 
+
 def test_thermal_resistance():
 
     k = thermal_conductivities.SiO2
