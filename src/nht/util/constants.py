@@ -1,7 +1,3 @@
-from dataclasses import dataclass
-
-
-@dataclass
 class ThermalConductivities:
     """Thermal conductivities in W * m^-1 * K^-1"""
 
