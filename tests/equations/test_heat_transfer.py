@@ -50,6 +50,6 @@ def test_heat_equation_():
     rho = 1
     c = SpecificHeats.SiO2
 
-    dT_dt = heat_equation_1D(T, x)
+    dT_dt = heat_equation_1D(T, x, k, rho, c)
 
     npt.assert_allclose(dT_dt, 2 * k / rho / c)
