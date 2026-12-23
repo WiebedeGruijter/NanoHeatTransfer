@@ -1,10 +1,5 @@
 import numpy as np
-from scipy.constants import c, h
-
-
-def de_Broglie_wavelength(p: np.ndarray) -> np.ndarray:
-    """p: Momentum"""
-    return h / p
+from scipy.constants import c
 
 
 def relativistic_momentum(m: np.ndarray, K: np.ndarray) -> np.ndarray:
