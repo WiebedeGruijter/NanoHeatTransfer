@@ -2,3 +2,15 @@ class ThermalConductivities:
     """Thermal conductivities in W * m^-1 * K^-1"""
 
     SiO2 = 1.4  # Source AZOM materials
+
+
+class LatticeParameters:
+    """Lattice parameters in m"""
+
+    Au = 4.0786e-10  # Source: Pearson's Handbook of Crystallographic data
+
+
+class ExpansionCoefficients:
+    """Expansion coefficients in K^-1 at room temperature"""
+
+    Au = 14.2e-6  # Source: CRC handbook
