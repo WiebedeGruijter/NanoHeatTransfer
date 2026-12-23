@@ -1,10 +1,12 @@
 import numpy as np
-from nht.util import rms
 import numpy.testing as npt
 
-def test_rms():
-  a = np.ndarray([-2, 5])
-  rms_a = rms(a)
-  expected_rms_a = np.ndarray([2, 5])
+from nht.util.rms import rms
 
-  npt.assert_array_equal(a, expected_rms_a)
+
+def test_rms() -> None:
+    a = np.array([-2, 5])
+    rms_a = rms(a)
+    expected_rms_a = np.sqrt(np.mean(a**2))
+
+    npt.assert_array_equal(rms_a, expected_rms_a)

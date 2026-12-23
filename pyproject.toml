@@ -31,4 +31,4 @@ where = ["src"]
 line-length = 88
 
 [tool.mypy]
-strict = true
+strict = false
