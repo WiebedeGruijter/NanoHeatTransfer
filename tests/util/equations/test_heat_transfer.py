@@ -22,4 +22,4 @@ def test_thermal_resistance():
 
     R = thermal_resistance(k, L, A)
 
-    npt.assert_allclose(R, 1/k)
+    npt.assert_allclose(R, 1 / k)
