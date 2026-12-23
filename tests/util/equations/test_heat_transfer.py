@@ -46,6 +46,6 @@ def test_heat_equation_():
     x = np.linspace(-10, 10, 20)
     T = x**2
 
-    dT_dt = heat_equation_1D(T)
+    dT_dt = heat_equation_1D(T, x)
 
     npt.assert_allclose(dT_dt, 2)
