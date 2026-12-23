@@ -16,8 +16,13 @@ dependencies = [
 [project.optional-dependencies]
 dev = [
     "mypy",
+    "pytest",
     "ruff",
 ]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
 
 [tool.setuptools.packages.find]
 where = ["src"]
