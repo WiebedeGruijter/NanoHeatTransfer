@@ -1,6 +1,10 @@
 import numpy.testing as npt
 
-from nht.equations.heat_transfer import Fouriers_law, thermal_resistance, steady_heat_conduction
+from nht.equations.heat_transfer import (
+    Fouriers_law,
+    steady_heat_conduction,
+    thermal_resistance,
+)
 from nht.util.constants import ThermalConductivities
 
 
@@ -25,6 +29,7 @@ def test_thermal_resistance():
 
     npt.assert_allclose(R, 1 / k)
 
+
 def test_steady_heat_conduction():
 
     dT = 100
@@ -33,5 +38,3 @@ def test_steady_heat_conduction():
     Qdot = steady_heat_conduction(R, dT)
 
     npt.assert_allclose(Qdot, dT / R)
-
-
