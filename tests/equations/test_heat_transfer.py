@@ -7,7 +7,7 @@ from nht.equations.heat_transfer import (
     steady_heat_conduction,
     thermal_resistance,
 )
-from nht.util.constants import ThermalConductivities, SpecificHeats
+from nht.util.constants import SpecificHeats, ThermalConductivities
 
 
 def test_Fouriers_law():
