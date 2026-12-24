@@ -12,7 +12,6 @@ from nht.util.constants import SpecificHeats, ThermalConductivities
 
 
 def test_Fouriers_law():
-
     k = ThermalConductivities.SiO2
     dT_dx = 1
 
