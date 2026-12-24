@@ -25,6 +25,7 @@ def dT_dt(t, T, R, C):
     T0 = 0
     return steady_heat_conduction(R, T0 - T) / C
 
+
 def heat_capacity(r, L):
     volume = np.pi * r**2 * L
     mass = volume * Densities.Au
@@ -33,15 +34,17 @@ def heat_capacity(r, L):
 
     return C
 
+
 def T_t(t, R):
-  
+
     C = heat_capacity(r, L)
 
-    initial_conditions = [800]
+    initial_conditions = [755]
 
     result = solve_ivp(dT_dt, [t[0], t[-1]], initial_conditions, t_eval=t, args=(R, C))
 
     return result.y.flatten()
+
 
 t = np.linspace(0, t_data[-1], 100) * 1e-6
 
@@ -56,10 +59,11 @@ R = 1e-3 / A  # ITR
 popt, pcov = curve_fit(T_t, t_data * 1e-6, dT_data, p0=[R])
 
 R = popt[0]
+
 T = T_t(t, R)
 # %%
 fig, ax = plt.subplots()
-plt.plot(t*1e6, T, label="Model")
+plt.plot(t * 1e6, T, label="Model")
 
 plt.scatter(t_data, dT_data, label="Experimental data", color="Orange")
 plt.legend()

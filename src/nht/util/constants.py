@@ -2,6 +2,7 @@ class ThermalConductivities:
     """Thermal conductivities in W * m^-1 * K^-1"""
 
     SiO2 = 1.4  # Source AZOM materials
+    Au = 315 # Source: https://www.engineeringtoolbox.com/thermal-conductivity-d_429.html
 
 
 class LatticeParameters:
