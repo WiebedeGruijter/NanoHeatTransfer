@@ -17,7 +17,7 @@ def thermal_resistance(k, L, A):
     """
     k: Thermal conductivity in W * m^-1 * K^-1
     L: Length in m
-    A: Surface area in m
+    A: Surface area in m^2
 
     Returns:
     Thermal resistance R in K * W^-1"""
