@@ -19,3 +19,9 @@ class SpecificHeats:
     """Specific heats in J * kg*-1 * K^-1"""
 
     SiO2 = 750 # Source: AZOM materials
+    Au = 129 # Source: Georgia State University table of specific heats
+
+class Densities:
+    """Densities in kg * m^-3"""
+
+    Au = 19_320 # Source: LBMA
