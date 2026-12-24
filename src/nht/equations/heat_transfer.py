@@ -44,3 +44,13 @@ def heat_equation_1D(T, x, k, rho, c):
     """
     alpha = k / (rho * c)
     return alpha * np.gradient(np.gradient(T, x, edge_order=2), x, edge_order=2)
+
+def thermal_timescale(R, C):
+    """
+    R: Thermal resistance in K * W^-1
+    C: Heat capacity in J * K^-1
+
+    Returns:
+    THermal timescale t in s
+    """
+    return R * C
