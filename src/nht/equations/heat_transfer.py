@@ -17,7 +17,7 @@ def thermal_resistance(k, L, A):
     """
     k: Thermal conductivity in W * m^-1 * K^-1
     L: Length in m
-    A: Surface area in m
+    A: Surface area in m^2
 
     Returns:
     Thermal resistance R in K * W^-1"""
@@ -44,3 +44,13 @@ def heat_equation_1D(T, x, k, rho, c):
     """
     alpha = k / (rho * c)
     return alpha * np.gradient(np.gradient(T, x, edge_order=2), x, edge_order=2)
+
+def thermal_timescale(R, C):
+    """
+    R: Thermal resistance in K * W^-1
+    C: Heat capacity in J * K^-1
+
+    Returns:
+    THermal timescale t in s
+    """
+    return R * C
