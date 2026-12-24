@@ -19,8 +19,8 @@ contact_fraction = 1 / 4
 A = 2 * np.pi * r * L * contact_fraction
 
 
-def dT_dt(t, T, R, C):
-    return steady_heat_conduction(R, T) / C
+def dT_dt(t, dT, R, C):
+    return steady_heat_conduction(R, dT) / C
 
 
 volume = np.pi * r**2 * L
@@ -28,10 +28,10 @@ mass = volume * Densities.Au
 
 C = mass * SpecificHeats.Au
 
-initial_conditions = [-800]
-t = np.linspace(0, 1000, 100) * 1e-6
+initial_conditions = [800]
+t = np.linspace(0, 1000, 100) * 1e-10
 
-R = 1e-8  # ITR
+R = 1e-8 / A  # ITR
 result = solve_ivp(dT_dt, [t[0], t[-1]], initial_conditions, t_eval=t, args=(R, C))
 # %%
 fig, ax = plt.subplots()
