@@ -38,6 +38,10 @@ def steady_heat_conduction(R, dT):
 def heat_equation_1D(T, x, k, rho, c):
     """
     T: Temperature in K
+    x: Distance in m
+    k: Thermal conductivity in W * m^-1 * K^-1
+    rho: Density in kg * m^-3
+    c: Specific heat in J * kg*-1 * K^-1
 
     Returns:
     Time derivative of T in K * s^-1
