@@ -105,7 +105,7 @@ plt.show()
 
 # %%
 plt.figure()
-plt.plot(shell_thicknesses * 1e9, np.array(timescales) * 1e9, marker='o')
+plt.plot(shell_thicknesses * 1e9, np.array(timescales) * 1e9, marker="o")
 plt.xlabel("Shell thickness [nm]")
 plt.ylabel("Timescale [ns]")
 plt.show()
@@ -313,5 +313,5 @@ print(
 )
 print(f"Recovered k: {recovered_k:.2e} +- {recovered_k_std:.2e}, Original k: {k:.2e}")
 # %%
-# I tested for some noise levels, and it does not seem to make much of a difference for the level of the intercept, it does not go to 0.
-# Std on the measurements does go up.
+# Increasing the noise levels increases the uncertainty on the measurements.
+# For large enough measurements 0 will fall within the 1 sigma level of the intercept, i.e. the amplitude.
