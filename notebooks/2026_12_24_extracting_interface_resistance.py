@@ -31,9 +31,9 @@ def T_s(t, A_pulse, tau):
     return 300 + A_pulse * (t / tau) * np.exp(1 - t / tau)
 
 
-def dT_dt(t, T, A_pulse, tau_pulse, R, C):
+def dT_dt(t, T, A_pulse, tau_pulse, tau_thermal):
     Ts = T_s(t, A_pulse, tau_pulse)
-    return (Ts - T) / thermal_timescale(R, C)
+    return (Ts - T) / tau_thermal
 
 
 def calculate_heat_capacity(r, density, specific_heat):
@@ -61,7 +61,7 @@ R = (
 density = Densities.Au
 specific_heat = SpecificHeats.Au
 
-t = np.linspace(0, 1e-6, 500)
+t = np.linspace(0, 200e-9, 200)
 
 initial_conditions = [300]
 tau_pulse = 20e-9
@@ -70,7 +70,6 @@ A_pulse = 500
 results = []
 timescales = []
 for L in shell_thicknesses:
-    print(L)
     R_bulk = thermal_resistance(k, L, A)
 
     R_total = total_resistance([R, R_bulk, R])
@@ -84,7 +83,8 @@ for L in shell_thicknesses:
         [t[0], t[-1]],
         initial_conditions,
         t_eval=t,
-        args=(A_pulse, tau_pulse, R_total, C),
+        args=(A_pulse, tau_pulse, thermal_timescale(R_total, C)),
+        rtol=1e-8,
     )
     results.append(result)
 
@@ -105,7 +105,7 @@ plt.show()
 
 # %%
 plt.figure()
-plt.plot(shell_thicknesses * 1e9, np.array(timescales) * 1e9)
+plt.plot(shell_thicknesses * 1e9, np.array(timescales) * 1e9, marker='o')
 plt.xlabel("Shell thickness [nm]")
 plt.ylabel("Timescale [ns]")
 plt.show()
@@ -159,6 +159,7 @@ for result in results:
     ring_radius = diffraction_ring_radius(angle_out, camera_distance)
     ring_radii.append(ring_radius)
 
+    # Add noise based on the std calculated previously
     std = 237e-9  # From 1.4
     noisy_ring_radius = add_random_noise(ring_radius, std)
     noisy_ring_radii.append(noisy_ring_radius)
@@ -175,11 +176,18 @@ plt.xlabel("t [us]")
 plt.show()
 
 # %% Recovering tau from the noisy data
-# We will reuse T_s to the data, shape should be the same
 
 
 def radius_from_T(t, A_pulse, tau):
-    T = T_s(t, A_pulse, tau)
+    result = solve_ivp(
+        dT_dt,
+        [t[0], t[-1]],
+        initial_conditions,
+        t_eval=t,
+        args=(A_pulse, tau_pulse, tau),
+        rtol=1e-8,
+    )
+    T = result.y.flatten()
     lattice_spacing = lattice_spacing_T(a_Au, T - T[0], alpha_Au)
 
     effective_spacing = spacing_from_indices(lattice_spacing, miller_indices)
@@ -196,7 +204,17 @@ def recover_timescale(t, data):
     recovered_timescales_std = []
     recovered_intercepts_std = []
     for measurement in data:
-        popt, pcov = curve_fit(radius_from_T, t, measurement, p0=[0, tau_pulse])
+        popt, pcov = curve_fit(
+            radius_from_T,
+            t,
+            measurement,
+            p0=[500, 1e-9],
+            bounds=([0, 1e-11], [2000, 1e-6]),  # ([lowest A, tau], [highest A, tau])
+            x_scale=[100, 1e-9],  # typical size of each parameter
+            diff_step=1e-4,  # nudge each by 0.01% of its value
+            sigma=np.full(t.size, std),  # new
+            absolute_sigma=True,  # new
+        )
         recovered_timescales.append(popt[1])
         recovered_intercepts.append(popt[0])
 
@@ -219,57 +237,81 @@ def recover_timescale(t, data):
 # %%
 plt.figure()
 for i, recovered_tau in enumerate(recovered_timescales):
-    plt.plot(t * 1e6, radius_from_T(t, recovered_intercepts[i], recovered_tau))
-    plt.scatter(t * 1e6, noisy_ring_radii[-1], alpha=0.1)
+    plt.plot(
+        t * 1e6,
+        radius_from_T(t, recovered_intercepts[i], recovered_tau),
+        label=f"recovered tau={round(1e9 * recovered_tau, 6)}ns",
+    )
+    plt.scatter(t * 1e6, noisy_ring_radii[i], alpha=0.1)
 plt.xlabel("t [us]")
 plt.ylabel("Radius [m]")
 plt.legend()
 plt.show()
 
 # %% Monte Carlo simulation for a single thickness
-N_samples = 1000
+N_samples = 100
 
 tau_samples = []
 for i in range(N_samples):
-  (
-      mc_tau,
-      _,
-      mc_tau_std,
-      _,
-  ) = recover_timescale(t, [add_random_noise(ring_radii[0], std)])
-  tau_samples.append(mc_tau[0])
+    (
+        tau_sample,
+        _,
+        tau_sample_std,
+        _,
+    ) = recover_timescale(t, [add_random_noise(ring_radii[0], std)])
+    tau_samples.append(tau_sample[0])
 
-print(mc_tau_std[0])
-print(np.std(tau_samples))
-# We get fairly good agreement between the two, slightly lower for Monte Carlo
+print(f"std from curve_fit: {tau_sample_std[0]}")
+print(f"std from Monte Carlo: {np.std(tau_samples)}")
+
+
+# %%
+def linear_fit(x, a, b):
+    return a * x + b
+
+
+popt, pcov = curve_fit(linear_fit, shell_thicknesses, recovered_timescales)
+slope, intercept = popt
+slope_std, intercept_std = np.sqrt(np.diag(pcov))
+
+recovered_ITR = intercept / 2 / C
+recovered_ITR_std = intercept_std / 2 / C
+recovered_k = C / slope / A
+recovered_k_std = recovered_k * slope_std / slope
+
 # %%
 plt.figure()
-plt.plot(shell_thicknesses * 1e9, np.array(recovered_timescales) * 1e9)
+plt.plot(
+    shell_thicknesses * 1e9,
+    np.array(timescales) * 1e9,
+    label="Input timescales",
+    marker="o",
+)
+plt.plot(
+    shell_thicknesses * 1e9,
+    linear_fit(shell_thicknesses, slope, intercept) * 1e9,
+    linestyle="--",
+    label="Linear fit",
+    color="grey",
+)
 plt.errorbar(
     shell_thicknesses * 1e9,
     np.array(recovered_timescales) * 1e9,
     yerr=np.array(recovered_timescales_std) * 1e9,
     fmt="o",
     capsize=3,
-    label="fit (±1σ)",
+    label="measurements (±1σ)",
     color="grey",
 )
 plt.xlabel("Shell thickness [nm]")
 plt.ylabel("Timescale [ns]")
+plt.legend()
 plt.show()
 # %%
-def linear_fit(x, a, b):
-    return a*x + b
-
-popt, pcov = curve_fit(linear_fit, shell_thicknesses, recovered_timescales)
-
-recovered_ITR = popt[1] /2 / A
-recovered_ITR_std = np.sqrt(np.diag(pcov)[1]) / 2 / A
-recovered_k = C / popt[0] / A
-recovered_k_std = C / np.sqrt(np.diag(pcov)[0]) / A
-# %%
-print(f"Recovered ITR: {recovered_ITR:.2e} +- {recovered_ITR_std:.2e}, Original ITR: {R:.2e}")
+print(
+    f"Recovered ITR: {recovered_ITR:.2e} +- {recovered_ITR_std:.2e}, Original ITR: {R:.2e}"
+)
 print(f"Recovered k: {recovered_k:.2e} +- {recovered_k_std:.2e}, Original k: {k:.2e}")
 # %%
-# I tested for some noise levels, and it does not seem to make much of a difference for the level of the intercept, it does not go to 0. 
+# I tested for some noise levels, and it does not seem to make much of a difference for the level of the intercept, it does not go to 0.
 # Std on the measurements does go up.
