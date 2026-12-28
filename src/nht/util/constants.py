@@ -28,3 +28,4 @@ class Densities:
     """Densities in kg * m^-3"""
 
     Au = 19_320  # Source: LBMA
+    SiO2 = 20_000 # Source: AZOM
