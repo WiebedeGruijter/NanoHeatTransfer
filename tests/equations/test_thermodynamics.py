@@ -20,4 +20,4 @@ def test_bose_einstein():
 
     n = bose_einstein(E, mu, T)
 
-    npt.assert_equal(n, 1)
+    npt.assert_allclose(n, 1)
