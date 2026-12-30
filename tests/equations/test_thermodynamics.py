@@ -15,7 +15,7 @@ def test_fermi_dirac():
 
 def test_bose_einstein():
     T = 300
-    mu = 1
+    mu = -2 * k * T
     E = mu + k * T * np.log(2)
 
     n = bose_einstein(E, mu, T)
