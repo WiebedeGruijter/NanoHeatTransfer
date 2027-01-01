@@ -2,7 +2,7 @@ import numpy as np
 import numpy.testing as npt
 from scipy.constants import k
 
-from nht.equations.thermodynamics import bose_einstein, fermi_dirac
+from nht.equations.thermodynamics import *
 
 
 def test_fermi_dirac():

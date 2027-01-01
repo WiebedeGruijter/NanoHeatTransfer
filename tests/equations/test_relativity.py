@@ -2,7 +2,7 @@ import numpy as np
 import numpy.testing as npt
 from scipy.constants import m_e
 
-from nht.equations.relativity import relativistic_momentum
+from nht.equations.relativity import *
 
 
 def test_relativistic_momentum():
