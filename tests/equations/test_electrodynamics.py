@@ -1,7 +1,7 @@
 import numpy.testing as npt
 from scipy.constants import e
 
-from nht.equations.electrodynamics import electron_energy_from_potential
+from nht.equations.electrodynamics import *
 
 
 def test_electron_energy_from_potential():

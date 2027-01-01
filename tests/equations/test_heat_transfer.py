@@ -1,13 +1,7 @@
 import numpy as np
 import numpy.testing as npt
 
-from nht.equations.heat_transfer import (
-    Fouriers_law,
-    heat_equation_1D,
-    steady_heat_conduction,
-    thermal_resistance,
-    thermal_timescale,
-)
+from nht.equations.heat_transfer import *
 from nht.util.constants import SpecificHeats, ThermalConductivities
 
 
